@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SOHAIL MODS - Premium WhatsApp Pairer</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+    
+    <style>
+        body { 
+            font-family: 'Poppins', sans-serif; 
+            background: radial-gradient(circle at center, #0d1117 0%, #07090e 100%); 
+        }
+        .neon-text { 
+            font-family: 'Orbitron', sans-serif; 
+            text-shadow: 0 0 10px #00ffcc, 0 0 20px #00ffcc; 
+        }
+        .glass-card { 
+            background: rgba(255, 255, 255, 0.03); 
+            backdrop-filter: blur(12px); 
+            border: 1px solid rgba(255, 255, 255, 0.08); 
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37); 
+        }
+        .server-btn.active { 
+            border-color: #00ffcc; 
+            background: rgba(0, 255, 204, 0.1); 
+            color: #00ffcc; 
+            box-shadow: 0 0 15px rgba(0, 255, 204, 0.2); 
+        }
+        input::-webkit-outer-spin-button,
+        input::-webkit-inner-spin-button {
+            -webkit-appearance: none;
+            margin: 0;
+        }
+    </style>
+</head>
+<body class="text-gray-200 min-h-screen flex flex-col items-center justify-center p-4">
+
+    <div class="w-full max-w-lg glass-card rounded-2xl p-6 md:p-8 relative overflow-hidden">
+        
+        <div class="absolute -top-10 -right-10 w-32 h-32 bg-cyan-500 rounded-full blur-[80px] opacity-30"></div>
+        <div class="absolute -bottom-10 -left-10 w-32 h-32 bg-green-500 rounded-full blur-[80px] opacity-20"></div>
+
+        <div class="text-center mb-8">
+            <h1 class="text-3xl font-bold tracking-wider text-cyan-400 neon-text mb-2">SOHAIL MODS</h1>
+            <p class="text-xs text-gray-400 uppercase tracking-widest font-semibold">Premium WhatsApp Bot Connector</p>
+        </div>
+
+        <div class="mb-6">
+            <label class="block text-sm font-medium text-gray-300 mb-3 flex items-center gap-2">
+                <span>⚡</span> Select Dynamic Server:
+            </label>
+            <div class="grid grid-cols-2 gap-3">
+                <button onclick="selectServer(1)" id="srv1" class="server-btn active p-3 rounded-xl border border-gray-700 bg-transparent text-sm font-medium transition-all duration-300 text-left flex justify-between items-center">
+                    <span>🖥️ Server 01</span> <span class="text-[10px] bg-green-500/20 text-green-400 px-2 py-0.5 rounded-full">Online</span>
+                </button>
+                <button onclick="selectServer(2)" id="srv2" class="server-btn p-3 rounded-xl border border-gray-700 bg-transparent text-sm font-medium transition-all duration-300 text-left flex justify-between items-center">
+                    <span>🖥️ Server 02</span> <span class="text-[10px] bg-green-500/20 text-green-400 px-2 py-0.5 rounded-full">Online</span>
+                </button>
+                <button onclick="selectServer(3)" id="srv3" class="server-btn p-3 rounded-xl border border-gray-700 bg-transparent text-sm font-medium transition-all duration-300 text-left flex justify-between items-center">
+                    <span>🖥️ Server 03</span> <span class="text-[10px] bg-green-500/20 text-green-400 px-2 py-0.5 rounded-full">Online</span>
+                </button>
+                <button onclick="selectServer(4)" id="srv4" class="server-btn p-3 rounded-xl border border-gray-700 bg-transparent text-sm font-medium transition-all duration-300 text-left flex justify-between items-center">
+                    <span>🖥️ Server 04</span> <span class="text-[10px] bg-yellow-500/20 text-yellow-400 px-2 py-0.5 rounded-full">Proxy</span>
+                </button>
+            </div>
+            <button onclick="selectServer(5)" id="srv5" class="server-btn w-full mt-3 p-3 rounded-xl border border-gray-700 bg-transparent text-sm font-medium transition-all duration-300 text-left flex justify-between items-center">
+                <span>🚀 VIP High-Speed Server 05</span> <span class="text-[10px] bg-cyan-500/20 text-cyan-400 px-2 py-0.5 rounded-full">Premium</span>
+            </button>
+        </div>
+
+        <div class="mb-6">
+            <label class="block text-sm font-medium text-gray-300 mb-2">📱 Enter WhatsApp Number:</label>
+            <input type="number" id="phoneNumber" placeholder="e.g., 923001234567" 
+                class="w-full bg-black/40 border border-gray-700 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-cyan-400 transition-all placeholder-gray-600">
+            <p class="text-[11px] text-gray-500 mt-1">Note: Enter number with country code without typing '+' or '00'.</p>
+        </div>
+
+        <button onclick="generatePairCode()" id="actionBtn"
+            class="w-full bg-gradient-to-r from-cyan-500 to-green-500 text-black font-bold uppercase tracking-wider py-4 rounded-xl shadow-lg hover:from-cyan-400 hover:to-green-400 transition-all duration-300 active:scale-[0.98]">
+            Generate Pairing Code
+        </button>
+
+        <div id="resultBox" class="hidden mt-6 pt-6 border-t border-gray-800 text-center">
+            <p class="text-sm text-gray-400 mb-2">Your 8-Digit Pairing Code:</p>
+            <div id="codeDisplay" class="text-3xl font-bold tracking-widest text-green-400 bg-black/60 py-3 rounded-xl border border-green-500/30 inline-block px-8 font-mono shadow-[0_0_15px_rgba(34,197,94,0.1)]">
+                ---- ----
+            </div>
+            <p class="text-xs text-gray-500 mt-3 px-4">Open WhatsApp → Linked Devices → Link with phone number and enter this code to connect your bot instantly.</p>
+        </div>
+    </div>
+
+    <script>
+        let selectedServerNum = 1;
+
+        // Auto-detect dynamic URL (Vercel ke liye automatically set ho jayega)
+        const BACKEND_URL = window.location.origin; 
+
+        function selectServer(num) {
+            selectedServerNum = num;
+            document.querySelectorAll('.server-btn').forEach(btn => btn.classList.remove('active'));
+            document.getElementById(`srv${num}`).classList.add('active');
+        }
+
+        async function generatePairCode() {
+            const numInput = document.getElementById('phoneNumber').value.trim();
+            const actionBtn = document.getElementById('actionBtn');
+            const resultBox = document.getElementById('resultBox');
+            const codeDisplay = document.getElementById('codeDisplay');
+
+            if (!numInput || numInput.length < 10) {
+                alert('Please enter a valid WhatsApp number with country code!');
+                return;
+            }
+
+            actionBtn.disabled = true;
+            actionBtn.innerText = `Connecting Server 0${selectedServerNum}...`;
+            resultBox.classList.add('hidden');
+
+            try {
+                // Vercel Serverless API hit ho rahi hai
+                const response = await fetch(`${BACKEND_URL}/api/pair?number=${numInput}&server=${selectedServerNum}`);
+                const data = await response.json();
+
+                if (data.success) {
+                    codeDisplay.innerText = data.code;
+                    resultBox.classList.remove('hidden');
+                } else {
+                    alert('Server Side Error: ' + data.message);
+                }
+            } catch (err) {
+                alert('Connection Timeout! Check if your Vercel API function is running correctly.');
+            } finally {
+                actionBtn.disabled = false;
+                actionBtn.innerText = "Generate Pairing Code";
+            }
+        }
+    </script>
+</body>
+</html>
